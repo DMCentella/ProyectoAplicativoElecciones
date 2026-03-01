@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.proyectoaplicativoelecciones.ui.home.HomeFragment"
+        android:label="Inicio">
+        <action
+            android:id="@+id/action_home_to_candidatos"
+            app:destination="@id/candidatosFragment" />
+        <action
+            android:id="@+id/action_home_to_noticias"
+            app:destination="@id/noticiasFragment" />
+        <action
+            android:id="@+id/action_home_to_info"
+            app:destination="@id/infoElectoralFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/candidatosFragment"
+        android:name="com.example.proyectoaplicativoelecciones.ui.candidatos.CandidatosFragment"
+        android:label="Candidatos">
+        <action
+            android:id="@+id/action_candidatos_to_detalle"
+            app:destination="@id/candidatosDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/candidatosDetailFragment"
+        android:name="com.example.proyectoaplicativoelecciones.ui.detail.CandidatosDetailFragment"
+        android:label="Detalle">
+
+        <argument
+            android:name="candidateId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/noticiasFragment"
+        android:name="com.example.proyectoaplicativoelecciones.ui.noticias.NoticiasFragment"
+        android:label="Noticias" />
+
+    <fragment
+        android:id="@+id/infoElectoralFragment"
+        android:name="com.example.proyectoaplicativoelecciones.ui.info.InfoElectoralFragment"
+        android:label="Información Electoral" />
+
+</navigation>
